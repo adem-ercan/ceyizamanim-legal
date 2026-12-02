@@ -106,7 +106,7 @@
 <body>
 
     <h1>çeyiZamanım Gizlilik Politikası</h1>
-    <p class="update-date"><strong>Son Güncelleme:</strong> 2 Ağustos 2026 &nbsp;|&nbsp; <strong>Yürürlük Tarihi:</strong> 2 Ağustos 2026</p>
+    <p class="update-date"><strong>Son Güncelleme:</strong> 3 Aralık 2026 &nbsp;|&nbsp; <strong>Yürürlük Tarihi:</strong> 2 Ağustos 2026</p>
 
     <div class="summary-box">
         <strong>Özet:</strong> çeyiZamanım, çeyiz hazırlığı sürecinizi kolaylaştıran bir mobil uygulamadır. Bu politika, hangi verilerinizi topladığımızı, nasıl kullandığımızı, kimlerle paylaştığımızı ve haklarınızı açıkça ortaya koyar. Verileriniz yalnızca size daha iyi hizmet sunmak amacıyla işlenir ve hiçbir koşulda üçüncü taraflara satılmaz.
@@ -147,19 +147,19 @@
                 <td>Hesap oluşturma, kimlik doğrulama, sosyal profil görüntüleme</td>
             </tr>
             <tr>
-                <td><strong>Çeyiz Listesi Verileri</strong></td>
-                <td>Ürün adları, kategorileri, satın alma durumları, fiyat bilgileri, ürün görselleri</td>
-                <td>Çeyiz listesi yönetimi ve takibi</td>
+                <td><strong>Çeyiz Listesi ve Paket Verileri</strong></td>
+                <td>Ürün adları, kategorileri, satın alma durumları, fiyat/taksit bilgileri, ürün görselleri, isteğe bağlı sesli notlar ve mağaza bilgileri</td>
+                <td>Çeyiz listesi, paket ve vitrin yönetimi</td>
             </tr>
             <tr>
                 <td><strong>Bütçe Verileri</strong></td>
-                <td>Toplam bütçe, harcamalar, kategori bazlı bütçe dağılımı</td>
-                <td>Bütçe planlama ve takip hizmeti</td>
+                <td>Toplam bütçe, harcamalar, taksit planları, kategori bazlı bütçe dağılımı</td>
+                <td>Bütçe planlama ve ödeme takibi</td>
             </tr>
             <tr>
-                <td><strong>Sosyal İçerikler</strong></td>
-                <td>Paylaşımlar (gönderi metni, görseller), yorumlar, beğeniler</td>
-                <td>Topluluk etkileşimi (Meydan özelliği)</td>
+                <td><strong>Sosyal İçerikler ve Anketler</strong></td>
+                <td>Paylaşımlar (gönderi metni, görseller), yorumlar, beğeniler, topluluk anketleri ve anket önerileri</td>
+                <td>Topluluk etkileşimi (Meydan, Çeyiz Vitrini ve Anketler)</td>
             </tr>
             <tr>
                 <td><strong>Geri Sayım Verileri</strong></td>
@@ -200,9 +200,14 @@
                 <td>Push bildirimlerinin iletilmesi</td>
             </tr>
             <tr>
-                <td><strong>Kullanım Verileri</strong></td>
-                <td>Uygulama açılış sıklığı, özellik kullanımı, etkileşim istatistikleri</td>
-                <td>Uygulama performansının iyileştirilmesi</td>
+                <td><strong>Kullanım ve Analitik Verileri</strong></td>
+                <td>Uygulama içi ekran görüntülemeleri, temel özellik etkileşimleri (Firebase Analytics) ve teknik çökme raporları (Firebase Crashlytics)</td>
+                <td>Uygulama performansının, kararlılığının ve kullanıcı deneyiminin iyileştirilmesi</td>
+            </tr>
+            <tr>
+                <td><strong>Reklam ve Kampanya İlişkilendirme Verileri (İzne Bağlı)</strong></td>
+                <td>iOS cihazlarda yalnızca App Tracking Transparency (ATT) açık izni verilmesi halinde IDFA ve Apple AdServices verisi (SKAdNetwork destekli); Android cihazlarda Google Reklam Kimliği (AD_ID)</td>
+                <td>Reklam kampanyalarının ve abonelik/yükleme kaynaklarının ölçümü (izin verilmezse toplanmaz)</td>
             </tr>
         </tbody>
     </table>
@@ -239,16 +244,25 @@
     <h3>4.3. AI Tavsiyelerinin Niteliği</h3>
     <p>AI asistanının sunduğu tavsiyeler bilgilendirme amaçlıdır ve profesyonel finansal, hukuki veya dekorasyon danışmanlığı yerine geçmez. Yapay zekâ çıktıları doğruluk garantisi taşımaz.</p>
 
-    <!-- 5. FOTOĞRAF VE KAMERA -->
-    <h2>5. Fotoğraf, Kamera ve Galeri Erişimi</h2>
-    <p>Uygulama aşağıdaki durumlarda cihazınızın kamerasına veya fotoğraf galerisine erişim izni talep eder:</p>
+    <h3>4.4. Otomatik Görsel ve Metin Güvenlik Moderasyonu</h3>
+    <p>Topluluk güvenliğini sağlamak, uygunsuz içerikleri ve dolandırıcılık girişimlerini önlemek amacıyla uygulamada otomatik güvenlik kontrolleri uygulanır:</p>
+    <ul>
+        <li><strong>Görsel Moderasyonu (Vertex AI / Gemini):</strong> Herkese açık alanlara (çeyiz ürünü/vitrini, çeyiz paketi, topluluk anketi, profil fotoğrafı) yüklemek istediğiniz görseller, bulut depolamaya kaydedilmeden önce cihazınızda düşük çözünürlüklü (384×384 px) bir önizlemeye sıkıştırılarak güvenli sunucu fonksiyonumuz üzerinden <strong>Google Cloud Vertex AI (Gemini)</strong> güvenlik kontrolünden geçirilir. Bu kontrol; müstehcenlik, şiddet, yasa dışı içerik ile görsel içi IBAN, banka dekontu veya yetkisiz satış/iletişim bilgisi tespitini kapsar.</li>
+        <li><strong>Geçici İşleme:</strong> Moderasyon amacıyla iletilen önizleme görseli yalnızca anlık güvenlik kararı üretmek için işlenir, yapay zekâ model eğitimi amacıyla kullanılmaz. Sakıncalı bulunan görseller depolama sunucularımıza hiç yüklenmeden reddedilir; yalnızca güvenlik denetimi amacıyla kullanıcı kimliği, yükleme alanı ve ihlal kategorisi teknik kayıtlara (log) alınır.</li>
+        <li><strong>Metin Güvenlik Filtresi:</strong> Gönderiler, yorumlar, çeyiz/paket notları, anketler ve profil bilgileri (ad, biyografi) kaydedilmeden önce IBAN ve banka hesap bilgisi paylaşımını önlemek amacıyla cihaz üzerinde otomatik güvenlik kontrolünden geçirilir.</li>
+    </ul>
+
+    <!-- 5. FOTOĞRAF, KAMERA VE MİKROFON -->
+    <h2>5. Fotoğraf, Kamera, Galeri ve Mikrofon Erişimi</h2>
+    <p>Uygulama aşağıdaki durumlarda cihazınızın kamerasına, fotoğraf galerisine veya mikrofonuna erişim izni talep eder:</p>
     <ul>
         <li><strong>Profil fotoğrafı:</strong> Profil fotoğrafınızı çekmek veya galeriden seçmek için.</li>
-        <li><strong>Gönderi görselleri:</strong> Sosyal akışta (Meydan) paylaşım yaparken görsel eklemek için.</li>
-        <li><strong>Çeyiz ürünü görselleri:</strong> Çeyiz listenizdeki ürünlere fotoğraf eklemek için.</li>
+        <li><strong>Gönderi ve anket görselleri:</strong> Sosyal akışta (Meydan) veya topluluk anketlerinde paylaşım yaparken görsel eklemek için.</li>
+        <li><strong>Çeyiz ürünü ve paket görselleri:</strong> Çeyiz listenizdeki ürünlere ve paketlere fotoğraf eklemek için.</li>
         <li><strong>AI stil analizi:</strong> Oda fotoğraflarını yapay zekâya göndererek dekorasyon önerisi almak için.</li>
+        <li><strong>Sesli notlar (Mikrofon):</strong> Çeyiz ürünlerinize isteğe bağlı olarak kendi sesli hatırlatma notlarınızı kaydetmek için.</li>
     </ul>
-    <p>Bu izinler isteğe bağlıdır. İzin vermemeniz halinde yalnızca ilgili özellikler kullanılamaz hale gelir; uygulamanın diğer işlevleri etkilenmez. Yüklenen görseller güvenli bulut depolama sunucularımızda şifrelenmiş bağlantıyla saklanır ve dosya boyutu <strong>10 MB</strong> ile sınırlıdır.</p>
+    <p>Bu izinler isteğe bağlıdır. İzin vermemeniz halinde yalnızca ilgili özellikler kullanılamaz hale gelir; uygulamanın diğer işlevleri etkilenmez. Herkese açık alanlara yüklenen görseller yükleme öncesinde otomatik güvenlik moderasyonundan geçirilir. Onaylanan medya dosyaları güvenli bulut depolama sunucularımızda şifrelenmiş bağlantıyla saklanır ve görsel dosya boyutu <strong>10 MB</strong> ile sınırlıdır.</p>
 
     <!-- 6. KONUM -->
     <h2>6. Konum Verileri</h2>
@@ -274,7 +288,7 @@
     <ul>
         <li>Abonelik işlemleri tamamen <strong>Apple App Store</strong> (iOS) veya <strong>Google Play Store</strong> (Android) üzerinden gerçekleştirilir.</li>
         <li>Kredi kartı, banka kartı veya diğer ödeme bilgileriniz hiçbir koşulda çeyiZamanım tarafından toplanmaz, görülmez veya saklanmaz.</li>
-        <li>Abonelik yönetimi için <strong>RevenueCat</strong> hizmeti kullanılmaktadır. RevenueCat yalnızca abonelik durumunuzu (aktif/pasif) ve işlem kimliğinizi işler.</li>
+        <li>Abonelik yönetimi için <strong>RevenueCat</strong> hizmeti kullanılmaktadır. RevenueCat, abonelik durumunuzu (aktif/pasif), işlem kimliğinizi ve yalnızca cihaz izinleriniz doğrultusunda (iOS ATT / Apple AdServices veya Android AD_ID) kampanya ilişkilendirme verilerini işler.</li>
         <li>Abonelik durumunuz, hesabınızla ilişkili olarak güvenli bulut sistemlerimizde saklanır.</li>
         <li>Aboneliğinizi istediğiniz zaman ilgili mağazanın abonelik yönetim sayfasından iptal edebilirsiniz.</li>
         <li>Premium üyelere özel olarak sunulan "Topluluk İstatistikleri" gösterge panellerinde yalnızca toplulaştırılmış, istatistiki ve anonim genel eğilimler (popüler ürünler, kategori harcama dağılımları, mağaza/marka tercihleri vb.) sunulur; hiçbir kullanıcının kişisel verisi, kimliği veya münferit liste bilgisi üçüncü kişilerle paylaşılmaz.</li>
@@ -323,18 +337,18 @@
         <tbody>
             <tr>
                 <td><strong>Google Firebase</strong> (Google LLC)</td>
-                <td>Kimlik doğrulama, veri tabanı, depolama, bildirim, uygulama güvenliği</td>
-                <td>Hesap bilgileri, uygulama verileri, cihaz belirteçleri (token)</td>
+                <td>Kimlik doğrulama, veri tabanı, depolama, bildirim, analitik (Firebase Analytics), çökme raporlama (Crashlytics) ve uygulama güvenliği</td>
+                <td>Hesap bilgileri, uygulama verileri, cihaz belirteçleri (token), kullanım olayları ve teknik çökme kayıtları</td>
             </tr>
             <tr>
                 <td><strong>Google Vertex AI</strong> (Google LLC)</td>
-                <td>Yapay zekâ asistanı hizmeti</td>
-                <td>Sohbet mesajları, çeyiz listesi özeti, fotoğraflar (anlık işleme)</td>
+                <td>Yapay zekâ asistanı hizmeti ve otomatik görsel güvenlik moderasyonu</td>
+                <td>Sohbet mesajları, çeyiz listesi özeti, stil analizi fotoğrafları ve moderasyon önizlemeleri (anlık işleme, eğitimde kullanılmaz)</td>
             </tr>
             <tr>
                 <td><strong>RevenueCat</strong> (RevenueCat, Inc.)</td>
-                <td>Abonelik yönetimi</td>
-                <td>Kullanıcı kimliği, abonelik durumu</td>
+                <td>Abonelik yönetimi, satın alma doğrulama ve (izne bağlı) kampanya ilişkilendirme</td>
+                <td>Kullanıcı kimliği, abonelik durumu ve izin verilmişse reklam/ilişkilendirme belirteci</td>
             </tr>
             <tr>
                 <td><strong>Google Sign-In</strong> (Google LLC)</td>
@@ -356,9 +370,12 @@
         <li><a href="https://www.apple.com/legal/privacy/tr/" target="_blank" rel="noopener">Apple Gizlilik Politikası</a></li>
     </ul>
 
+    <h3>10.1. Harici E-Ticaret ve Gelir Ortaklığı (Affiliate) Bağlantıları</h3>
+    <p>Uygulama içerisindeki ürün inceleme rehberinde <strong>Trendyol, Hepsiburada ve n11</strong> gibi üçüncü taraf e-ticaret platformlarına yönlendirme bağlantıları (gelir ortaklığı / affiliate bağlantıları dahil) yer alabilir. Bu bağlantılara tıkladığınızda ilgili üçüncü tarafın mobil uygulamasına veya web sitesine yönlendirilirsiniz. Bu harici platformlardaki veri işleme süreçleri ilgili şirketin kendi gizlilik politikasına tabidir; çeyiZamanım bu sitelerdeki kişisel hesap veya ödeme bilgilerinize erişmez.</p>
+
     <!-- 11. SOSYAL ÖZELLİKLER -->
     <h2>11. Sosyal Özellikler ve Kamuya Açık Veriler</h2>
-    <p>Uygulamanın "Meydan" (sosyal akış) bölümünde paylaştığınız içerikler, diğer kullanıcılar tarafından görülebilir:</p>
+    <p>Uygulamanın "Meydan" (sosyal akış), "Çeyiz Vitrini" ve "Topluluk Anketleri" bölümlerinde paylaştığınız içerikler, gizlilik tercihinize bağlı olarak diğer kullanıcılar tarafından görülebilir:</p>
     <ul>
         <li>Gönderileriniz (metin ve görseller), kullanıcı adınız ve profil fotoğrafınız diğer kullanıcılara açıktır.</li>
         <li>Beğenileriniz ve yorumlarınız ilgili gönderide görünür.</li>
@@ -392,6 +409,7 @@
         <li><strong>Hesap Silme:</strong> Ayarlar &gt; Hesabı Sil seçeneği ile hesabınızı ve tüm ilişkili verileri kalıcı olarak silebilirsiniz.</li>
         <li><strong>Bildirim Kontrolü:</strong> Bildirim tercihlerini cihaz ayarlarından yönetebilirsiniz.</li>
         <li><strong>Konum İzni:</strong> Konum izninizi cihaz ayarlarından iptal edebilirsiniz.</li>
+        <li><strong>Takip ve Reklam Kimliği İzni:</strong> iOS cihazlarda <em>Ayarlar &gt; Gizlilik ve Güvenlik &gt; Takip</em> üzerinden ATT izninizi, Android cihazlarda <em>Ayarlar &gt; Google &gt; Reklamlar</em> üzerinden reklam kimliğinizi dilediğiniz zaman kapatabilir veya sıfırlayabilirsiniz.</li>
         <li><strong>Engelleme:</strong> İstenmeyen kullanıcıları engelleyebilirsiniz.</li>
         <li><strong>İçerik Silme:</strong> Gönderilerinizi, yorumlarınızı ve çeyiz listenizi istediğiniz zaman silebilirsiniz.</li>
     </ul>
@@ -409,11 +427,12 @@
 
     <!-- 14. ÇEREZLER VE YEREL DEPOLAMA -->
     <h2>14. Çerezler ve Yerel Depolama</h2>
-    <p>Uygulama, web tabanlı çerezler kullanmaz. Ancak, kullanıcı deneyimini iyileştirmek amacıyla cihazınızda **yerel depolama** (local storage) aracılığıyla aşağıdaki tercih verilerinizi saklar:</p>
+    <p>Uygulama, web tabanlı çerezler kullanmaz. Ancak, kullanıcı deneyimini iyileştirmek amacıyla cihazınızda <strong>yerel depolama</strong> (local storage) aracılığıyla aşağıdaki tercih verilerinizi saklar:</p>
     <ul>
         <li>Tema tercihiniz (açık/koyu mod)</li>
         <li>Onboarding tamamlanma durumu</li>
-        <li>Dil tercihi</li>
+        <li>Dil ve paylaşım tercihleri (ör. satın alma akış paylaşım tercihi)</li>
+        <li>Takip izni (ATT) ve uygulama içi değerlendirme penceresi gösterim durumu</li>
     </ul>
     <p>Bu veriler cihazınızda yerel olarak tutulur ve sunucularımıza aktarılmaz.</p>
 
@@ -443,10 +462,10 @@
     <h2>18. Yasal Dayanak</h2>
     <p>Kişisel verileriniz aşağıdaki hukuki sebeplere dayanılarak işlenir:</p>
     <ul>
-        <li><strong>Açık Rıza:</strong> Hesap oluşturma, fotoğraf yükleme, konum paylaşımı, bildirim izni.</li>
+        <li><strong>Açık Rıza:</strong> Hesap oluşturma, fotoğraf ve sesli not yükleme, konum paylaşımı, bildirim izni ve iOS ATT reklam ölçümleme izni.</li>
         <li><strong>Sözleşmenin İfası:</strong> Uygulama hizmetlerinin sunulması, premium abonelik yönetimi.</li>
-        <li><strong>Meşru Menfaat:</strong> Hizmet iyileştirme, güvenlik, dolandırıcılık önleme.</li>
-        <li><strong>Yasal Yükümlülük:</strong> İlgili mevzuat kapsamındaki yükümlülükler.</li>
+        <li><strong>Meşru Menfaat:</strong> Hizmet iyileştirme, uygulama analitiği/hata takibi, otomatik görsel ve metin güvenlik moderasyonu ile dolandırıcılık ve IBAN paylaşımının önlenmesi.</li>
+        <li><strong>Yasal Yükümlülük:</strong> 5651 sayılı Kanun ve ilgili diğer mevzuat kapsamındaki yükümlülükler.</li>
     </ul>
 
     <div class="footer">
